@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Aesthetic Odyssey ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #00f2ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --text: #e0e0e0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background Animated Particles */
+        .bg-glow {
+            position: fixed;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+
+        #terminal {
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            scrollbar-width: none;
+        }
+
+        #terminal::-webkit-scrollbar { display: none; }
+
+        .line {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.5s forwards;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prefix { color: var(--accent); font-weight: bold; margin-right: 10px; }
+        .timestamp { color: #555; font-size: 0.7rem; margin-right: 10px; }
+        .emoji-block { font-size: 1.5rem; margin: 20px 0; display: block; }
+        
+        .philosophy-card {
+            background: rgba(0, 242, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        #final-reveal {
+            display: none;
+            text-align: center;
+            animation: zoomIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 { font-size: 2.5rem; background: linear-gradient(to right, #00f2ff, #006aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div id="terminal">
+    <div id="logs"></div>
+    <div id="final-reveal">
+        <h1>Celestial Birthday <br> Protocol Completed</h1>
+        <p style="font-size: 1.2rem;">Tumhare jaise dost ka milna Quantum Physics se bhi zyada rare hai. ✨</p>
+        <div class="emoji-block">🎂 🪐 🧬 🏛️ 🚀 💖</div>
+    </div>
+</div>
+
+<script>
+    const logsContainer = document.getElementById('logs');
+    const finalReveal = document.getElementById('final-reveal');
+
+    const sequence = [
+        { t: "System Initialization...", type: "system" },
+        { t: "Bypassing Replit Limits (Successfully)... 😎", type: "system" },
+        { t: "Establishing connection to the Cosmic Server...", type: "system" },
+        { t: "------------------------------------------", type: "sep" },
+        { t: "Dost.exe is loading... Data Science Module Active.", type: "tech" },
+        { t: "Scanning brain for Science & Philosophy patterns...", type: "tech" },
+        { t: "Searching... 🌌 🪐 🔭 ⚛️", type: "emoji" },
+        { t: "Match Found: A Beautiful Soul with Chaotic Energy.", type: "heart" },
+        { t: "------------------------------------------", type: "sep" },
+        { t: "Did you know? Carbon in your body was once a star. ✨", type: "science" },
+        { t: "Technically, you're 13.8 billion years old today.", type: "science" },
+        { t: "But your jokes? Still 5 years old. 😂 🍭", type: "funny" },
+        { t: "------------------------------------------", type: "sep" },
+        { t: "'The universe is not outside of you. Look inside yourself; everything that you want, you already are.' - Rumi", type: "phil" },
+        { t: "Applying Philosophical Patch to Life.v2026...", type: "tech" },
+        { t: "Processing Kindness... [################] 100%", type: "tech" },
+        { t: "🍎 🔭 🧬 🧪 🌌 🪐 🏛️ 🕯️ 📜 🔭 🧬", type: "emoji" },
+        { t: "Wait, calculating the probability of this friendship...", type: "system" },
+        { t: "Result: Mathematically Impossible. Yet, here we are.", type: "science" },
+        { t: "Error: Logic cannot handle this much 'Bachpana'. 🧸 🍬", type: "funny" },
+        { t: "------------------------------------------", type: "sep" },
+        { t: "Generating Birthday Particles... 🎆 💥 ✨", type: "emoji" },
+        { t: "If Marcus Aurelius had a phone, he'd text you: 'Stay Awesome'.", type: "phil" },
+        { t: "Stoicism check: Today, emotions are allowed to be Extreme! 🔥", type: "heart" },
+        { t: "Loading Memories... [Safe Mode: No Cringe Allowed]", type: "system" },
+        { t: "🐱 🐶 🐹 🐨 🐼 🐻‍❄️ 🦁 🐯 🦒", type: "emoji" },
+        { t: "Entropy of happiness is increasing. This is a good sign. 📈", type: "science" },
+        { t: "Philosophy break: Time is a construct. Birthday is a vibe.", type: "phil" },
+        { t: "------------------------------------------", type: "sep" },
+        { t: "Final System Check: Heart Status = Full. Logic = Minimal.", type: "tech" },
+        { t: "Almost ready for the Big Bang of wishes... 🥁", type: "system" },
+        { t: "3... 2... 1... 🚀 ✨", type: "system" }
+    ];
+
+    // To make it run for ~7 minutes, we increase the number of lines 
+    // by looping through some fillers and giving very long delays.
+    const fillers = [
+        "Calibrating cosmic luck...", "Analyzing stardust levels...", 
+        "Refining philosophy logic...", "Injecting extra birthday emojis... 🍭",
+        "Optimizing friendship database...", "Scanning multiverse for more cake... 🍰"
+    ];
+
+    let i = 0;
+
+    function renderLine() {
+        if (i < sequence.length) {
+            const lineData = sequence[i];
+            const div = document.createElement('div');
+            div.className = 'line';
+
+            const now = new Date();
+            const timeStr = `${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
+
+            if (lineData.type === 'phil') {
+                div.innerHTML = `<span class="timestamp">${timeStr}</span> <div class="philosophy-card">${lineData.t}</div>`;
+            } else if (lineData.type === 'emoji') {
+                div.innerHTML = `<span class="emoji-block">${lineData.t}</span>`;
+            } else {
+                div.innerHTML = `<span class="timestamp">${timeStr}</span> <span class="prefix">>></span> ${lineData.t}`;
+            }
+
+            logsContainer.appendChild(div);
+            logsContainer.parentElement.scrollTop = logsContainer.parentElement.scrollHeight;
+            i++;
+
+            // ADJUST DELAY HERE: To reach 7 minutes (420 seconds), 
+            // and we have ~32 lines + some fillers, delay should be ~10-12 seconds.
+            let delay = 12000; // 12 seconds per line
+            if (lineData.type === 'sep') delay = 5000; // Faster for separators
+
+            setTimeout(renderLine, delay);
+        } else {
+            setTimeout(() => {
+                logsContainer.style.display = 'none';
+                finalReveal.style.display = 'block';
+            }, 3000);
+        }
+    }
+
+    renderLine();
+</script>
+
+</body>
+</html>
